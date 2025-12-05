@@ -1,0 +1,245 @@
+/* style.css - global styles for Hostel Management System */
+
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --accent: #0b6354;
+    --bg-light: #f7f9fc;
+    --text-main: #222;
+    --text-muted: #666;
+    --border-soft: #d0d7e2;
+    --card-border: #e0e6f1;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-main);
+}
+
+/* NAVBAR (shared with inline layout) */
+.navbar {
+    background: #fff;
+    border-bottom: 1px solid #dde3f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-inner {
+    max-width: 1100px;
+    margin: auto;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    border-radius: 6px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-brand {
+    display: flex;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 18px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--primary-dark);
+}
+
+/* BUTTONS */
+
+/* Small navbar buttons */
+.btn-sm {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+}
+
+/* Clean outline student login (top-right) */
+.btn-outline-clean {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--primary-dark);
+    font-weight: 500;
+}
+
+.btn-outline-clean:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    background:#f8fbff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.10);
+    transform: translateY(-1px);
+}
+
+/* Primary admin buttons */
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 18px rgba(0,123,255,0.30);
+    transform: translateY(-1px);
+}
+
+/* Large hero buttons */
+.btn-lg {
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+}
+
+/* Soft ghost student portal (hero) */
+.btn-ghost-clean {
+    background: #ffffff;
+    border: 1px solid #d1d9e6;
+    color: var(--primary-dark);
+}
+
+.btn-ghost-clean:hover {
+    border-color: var(--primary);
+    background: #f8fbff;
+    box-shadow: 0 0 0 2px rgba(0,123,255,0.14);
+    transform: translateY(-1px);
+}
+
+/* Keyboard focus (accessibility) */
+.btn-sm:focus,
+.btn-lg:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* HERO (for pages that only use external CSS) */
+.hero {
+    max-width: 1100px;
+    margin: 25px auto 40px;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr;
+    gap: 28px;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+}
+
+.hero-eyebrow {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.hero-title {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #111827;
+}
+
+.hero-title span { color: var(--primary); }
+
+.hero-sub {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 450px;
+}
+
+.hero-buttons {
+    margin: 16px 0;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    .hero-buttons { flex-direction: column; }
+    .btn-lg { width: 100%; }
+}
+
+/* HERO PANEL */
+.hero-panel {
+    background: #fff;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #dde3f0;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.08);
+}
+
+/* Dashboard cards */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.stat-card {
+    background: #f9fafb;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.stat-label { font-size: 11px; color: #6b7280; }
+.stat-value { font-size: 18px; font-weight: bold; margin-top: 4px; }
+.stat-note  { font-size: 11px; color: #16a34a; }
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 11px;
+    color: #9ca3af;
+}
